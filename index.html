@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Tracking Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <h1>📊 Financial Tracking Dashboard</h1>
+            <nav class="nav">
+                <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+                <button class="nav-btn" data-view="stocks">Stocks</button>
+                <button class="nav-btn" data-view="funds">Funds</button>
+                <button class="nav-btn" data-view="bitcoin">Bitcoin</button>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view active">
+                <div class="dashboard-header">
+                    <h2>Portfolio Overview</h2>
+                    <div class="total-value-card">
+                        <span class="label">Total Portfolio Value</span>
+                        <span id="total-portfolio-value" class="value">$0.00</span>
+                        <span id="total-gain-loss" class="gain-loss">$0.00 (0.00%)</span>
+                    </div>
+                </div>
+
+                <div class="summary-cards">
+                    <div class="summary-card stocks-card">
+                        <div class="card-icon">📈</div>
+                        <h3>Stocks</h3>
+                        <div class="card-value" id="stocks-total-value">$0.00</div>
+                        <div class="card-gain-loss" id="stocks-gain-loss">$0.00 (0.00%)</div>
+                        <div class="card-count" id="stocks-count">0 holdings</div>
+                    </div>
+
+                    <div class="summary-card funds-card">
+                        <div class="card-icon">📊</div>
+                        <h3>Funds</h3>
+                        <div class="card-value" id="funds-total-value">$0.00</div>
+                        <div class="card-gain-loss" id="funds-gain-loss">$0.00 (0.00%)</div>
+                        <div class="card-count" id="funds-count">0 holdings</div>
+                    </div>
+
+                    <div class="summary-card bitcoin-card">
+                        <div class="card-icon">₿</div>
+                        <h3>Bitcoin</h3>
+                        <div class="card-value" id="bitcoin-total-value">$0.00</div>
+                        <div class="card-gain-loss" id="bitcoin-gain-loss">$0.00 (0.00%)</div>
+                        <div class="card-count" id="bitcoin-count">0.00000000 BTC</div>
+                    </div>
+                </div>
+
+                <div class="allocation-section">
+                    <h3>Portfolio Allocation</h3>
+                    <div class="allocation-chart-container">
+                        <div class="allocation-chart" id="allocation-chart">
+                            <div class="chart-placeholder">Add investments to see allocation</div>
+                        </div>
+                        <div class="allocation-legend" id="allocation-legend"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stocks View -->
+            <section id="stocks-view" class="view">
+                <div class="view-header">
+                    <h2>Stock Holdings</h2>
+                    <button class="btn btn-primary" id="add-stock-btn">+ Add Stock</button>
+                </div>
+                <div class="holdings-summary">
+                    <span>Total Value: <strong id="stocks-view-total">$0.00</strong></span>
+                    <span>Total Gain/Loss: <strong id="stocks-view-gain-loss">$0.00</strong></span>
+                </div>
+                <div class="holdings-table-container">
+                    <table class="holdings-table" id="stocks-table">
+                        <thead>
+                            <tr>
+                                <th>Symbol</th>
+                                <th>Name</th>
+                                <th>Shares</th>
+                                <th>Avg Cost</th>
+                                <th>Current Price</th>
+                                <th>Current Value</th>
+                                <th>Gain/Loss</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stocks-tbody">
+                            <tr class="empty-row">
+                                <td colspan="8">No stocks added yet. Click "Add Stock" to get started.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Funds View -->
+            <section id="funds-view" class="view">
+                <div class="view-header">
+                    <h2>Fund Holdings</h2>
+                    <button class="btn btn-primary" id="add-fund-btn">+ Add Fund</button>
+                </div>
+                <div class="holdings-summary">
+                    <span>Total Value: <strong id="funds-view-total">$0.00</strong></span>
+                    <span>Total Gain/Loss: <strong id="funds-view-gain-loss">$0.00</strong></span>
+                </div>
+                <div class="holdings-table-container">
+                    <table class="holdings-table" id="funds-table">
+                        <thead>
+                            <tr>
+                                <th>Symbol</th>
+                                <th>Name</th>
+                                <th>Shares</th>
+                                <th>Avg Cost</th>
+                                <th>Current NAV</th>
+                                <th>Current Value</th>
+                                <th>Gain/Loss</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="funds-tbody">
+                            <tr class="empty-row">
+                                <td colspan="8">No funds added yet. Click "Add Fund" to get started.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Bitcoin View -->
+            <section id="bitcoin-view" class="view">
+                <div class="view-header">
+                    <h2>Bitcoin Holdings</h2>
+                    <button class="btn btn-primary" id="add-bitcoin-btn">+ Add Bitcoin</button>
+                </div>
+                <div class="bitcoin-price-card">
+                    <span class="label">Current Bitcoin Price</span>
+                    <div class="price-input-group">
+                        <span class="currency">$</span>
+                        <input type="number" id="bitcoin-price-input" class="price-input" value="0" min="0" step="0.01">
+                        <button class="btn btn-small" id="update-btc-price-btn">Update Price</button>
+                    </div>
+                </div>
+                <div class="holdings-summary">
+                    <span>Total BTC: <strong id="bitcoin-view-total-btc">0.00000000 BTC</strong></span>
+                    <span>Total Value: <strong id="bitcoin-view-total">$0.00</strong></span>
+                    <span>Total Gain/Loss: <strong id="bitcoin-view-gain-loss">$0.00</strong></span>
+                </div>
+                <div class="holdings-table-container">
+                    <table class="holdings-table" id="bitcoin-table">
+                        <thead>
+                            <tr>
+                                <th>Purchase Date</th>
+                                <th>Amount (BTC)</th>
+                                <th>Purchase Price</th>
+                                <th>Cost Basis</th>
+                                <th>Current Value</th>
+                                <th>Gain/Loss</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bitcoin-tbody">
+                            <tr class="empty-row">
+                                <td colspan="7">No bitcoin holdings added yet. Click "Add Bitcoin" to get started.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Stock Modal -->
+    <div id="stock-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="stock-modal-title">Add Stock</h3>
+                <button class="modal-close" data-modal="stock-modal">&times;</button>
+            </div>
+            <form id="stock-form">
+                <input type="hidden" id="stock-id">
+                <div class="form-group">
+                    <label for="stock-symbol">Symbol *</label>
+                    <input type="text" id="stock-symbol" required placeholder="e.g., AAPL">
+                </div>
+                <div class="form-group">
+                    <label for="stock-name">Company Name *</label>
+                    <input type="text" id="stock-name" required placeholder="e.g., Apple Inc.">
+                </div>
+                <div class="form-group">
+                    <label for="stock-shares">Number of Shares *</label>
+                    <input type="number" id="stock-shares" required min="0.0001" step="0.0001" placeholder="e.g., 10">
+                </div>
+                <div class="form-group">
+                    <label for="stock-avg-cost">Average Cost per Share *</label>
+                    <input type="number" id="stock-avg-cost" required min="0.01" step="0.01" placeholder="e.g., 150.00">
+                </div>
+                <div class="form-group">
+                    <label for="stock-current-price">Current Price per Share *</label>
+                    <input type="number" id="stock-current-price" required min="0.01" step="0.01" placeholder="e.g., 175.00">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" data-modal="stock-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Stock</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Fund Modal -->
+    <div id="fund-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="fund-modal-title">Add Fund</h3>
+                <button class="modal-close" data-modal="fund-modal">&times;</button>
+            </div>
+            <form id="fund-form">
+                <input type="hidden" id="fund-id">
+                <div class="form-group">
+                    <label for="fund-symbol">Symbol *</label>
+                    <input type="text" id="fund-symbol" required placeholder="e.g., VOO">
+                </div>
+                <div class="form-group">
+                    <label for="fund-name">Fund Name *</label>
+                    <input type="text" id="fund-name" required placeholder="e.g., Vanguard S&P 500 ETF">
+                </div>
+                <div class="form-group">
+                    <label for="fund-type">Fund Type *</label>
+                    <select id="fund-type" required>
+                        <option value="">Select type...</option>
+                        <option value="etf">ETF</option>
+                        <option value="mutual-fund">Mutual Fund</option>
+                        <option value="index-fund">Index Fund</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="fund-shares">Number of Shares *</label>
+                    <input type="number" id="fund-shares" required min="0.0001" step="0.0001" placeholder="e.g., 25">
+                </div>
+                <div class="form-group">
+                    <label for="fund-avg-cost">Average Cost per Share *</label>
+                    <input type="number" id="fund-avg-cost" required min="0.01" step="0.01" placeholder="e.g., 400.00">
+                </div>
+                <div class="form-group">
+                    <label for="fund-current-nav">Current NAV *</label>
+                    <input type="number" id="fund-current-nav" required min="0.01" step="0.01" placeholder="e.g., 420.00">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" data-modal="fund-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Fund</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bitcoin Modal -->
+    <div id="bitcoin-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="bitcoin-modal-title">Add Bitcoin</h3>
+                <button class="modal-close" data-modal="bitcoin-modal">&times;</button>
+            </div>
+            <form id="bitcoin-form">
+                <input type="hidden" id="bitcoin-id">
+                <div class="form-group">
+                    <label for="bitcoin-date">Purchase Date *</label>
+                    <input type="date" id="bitcoin-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="bitcoin-amount">Amount (BTC) *</label>
+                    <input type="number" id="bitcoin-amount" required min="0.00000001" step="0.00000001" placeholder="e.g., 0.5">
+                </div>
+                <div class="form-group">
+                    <label for="bitcoin-purchase-price">Purchase Price (USD per BTC) *</label>
+                    <input type="number" id="bitcoin-purchase-price" required min="0.01" step="0.01" placeholder="e.g., 30000.00">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" data-modal="bitcoin-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Bitcoin</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h3>Confirm Delete</h3>
+                <button class="modal-close" data-modal="confirm-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-message">Are you sure you want to delete this item?</p>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" data-modal="confirm-modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirm-delete-btn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/stocks.js"></script>
+    <script src="js/funds.js"></script>
+    <script src="js/bitcoin.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
